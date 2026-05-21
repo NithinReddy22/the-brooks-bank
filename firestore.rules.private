@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuth() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+
+    // Staff collection
+    match /staff/{staffId} {
+      allow read: if isAuth() && (uid() == staffId || request.auth.token.role == 'admin');
+      allow write: if isAuth() && request.auth.token.role == 'admin';
+    }
+
+    // Customers collection
+    match /customers/{customerId} {
+      allow read: if isAuth();
+      allow create: if isAuth() && uid() == customerId;
+      allow update: if isAuth() && (uid() == customerId || request.auth.token.role == 'admin');
+    }
+
+    // Accounts collection
+    match /accounts/{accountId} {
+      allow read: if isAuth();
+      allow write: if isAuth();
+    }
+
+    // Transactions collection
+    match /transactions/{txnId} {
+      allow read: if isAuth();
+      allow write: if isAuth();
+    }
+
+    // KYC collection
+    match /kyc/{kycId} {
+      allow read: if isAuth();
+      allow write: if isAuth();
+    }
+
+    // Loans collection
+    match /loans/{loanId} {
+      allow read: if isAuth();
+      allow write: if isAuth();
+    }
+
+    // Notifications collection
+    match /notifications/{notifId} {
+      allow read: if isAuth();
+      allow write: if isAuth();
+    }
+  }
+}
