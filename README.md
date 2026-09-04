@@ -1,4 +1,4 @@
-# 🏦 The Brooks Bank (BMS) — Multi-Institution Core Banking & Interbank Settlement System
+# The Brooks Bank (BMS) — Multi-Institution Core Banking & Interbank Settlement System
 
 [![React](https://img.shields.io/badge/React-18.3-blue.svg?logo=react&logoColor=white)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.3-purple.svg?logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -11,58 +11,58 @@ A decentralized, multi-institution digital banking simulation demonstrating dist
 
 ---
 
-## 📌 Distributed Multi-Bank Architecture
+## Distributed Multi-Bank Architecture
 
 ```mermaid
 flowchart TB
-    subgraph ClientA ["Alpha Bank Client UI (Port 5173)"]
-        UA[Retail & Corporate Customers]
-        AA[Alpha Bank Teller Portal]
-    end
+ subgraph ClientA ["Alpha Bank Client UI (Port 5173)"]
+ UA[Retail & Corporate Customers]
+ AA[Alpha Bank Teller Portal]
+ end
 
-    subgraph ClientB ["Beta Bank Client UI (Port 5174)"]
-        UB[Retail & Corporate Customers]
-        AB[Beta Bank Teller Portal]
-    end
+ subgraph ClientB ["Beta Bank Client UI (Port 5174)"]
+ UB[Retail & Corporate Customers]
+ AB[Beta Bank Teller Portal]
+ end
 
-    subgraph DB_A ["Alpha Bank Private Cloud"]
-        A_Auth[Firebase Auth]
-        A_FS[(Alpha Private Firestore Ledger)]
-    end
+ subgraph DB_A ["Alpha Bank Private Cloud"]
+ A_Auth[Firebase Auth]
+ A_FS[(Alpha Private Firestore Ledger)]
+ end
 
-    subgraph DB_B ["Beta Bank Private Cloud"]
-        B_Auth[Firebase Auth]
-        B_FS[(Beta Private Firestore Ledger)]
-    end
+ subgraph DB_B ["Beta Bank Private Cloud"]
+ B_Auth[Firebase Auth]
+ B_FS[(Beta Private Firestore Ledger)]
+ end
 
-    subgraph Interbank ["Central Interbank Settlement Hub (bms-hub)"]
-        Hub_Auth[Hub Service Auth]
-        Hub_FS[(Settlement Ledger & Clearing House)]
-    end
+ subgraph Interbank ["Central Interbank Settlement Hub (bms-hub)"]
+ Hub_Auth[Hub Service Auth]
+ Hub_FS[(Settlement Ledger & Clearing House)]
+ end
 
-    UA & AA --> A_Auth & A_FS
-    UB & AB --> B_Auth & B_FS
+ UA & AA --> A_Auth & A_FS
+ UB & AB --> B_Auth & B_FS
 
-    A_FS <-->|Signed Settlement Vouchers| Hub_FS
-    B_FS <-->|Signed Settlement Vouchers| Hub_FS
+ A_FS <-->|Signed Settlement Vouchers| Hub_FS
+ B_FS <-->|Signed Settlement Vouchers| Hub_FS
 ```
 
 ---
 
-## ✨ Key Capabilities
+## Key Capabilities
 
 - **Isolated Tenant Ledgers**: Independent Firestore databases for each participating bank (`bms-bank-a`, `bms-bank-b`) ensuring zero cross-tenant ledger leakage.
 - **Interbank Clearing & Settlement Hub**: A central hub mimicking ISO 20022 / ACH clearing houses with atomic two-phase commit vouchers.
 - **Enterprise UI with MUI & Framer Motion**:
-  - Animated financial dashboards with real-time balance metrics (`react-countup`).
-  - High-throughput transactions data grid (`@mui/x-data-grid`).
-  - Reactive notifications and toasts (`react-hot-toast`).
+ - Animated financial dashboards with real-time balance metrics (`react-countup`).
+ - High-throughput transactions data grid (`@mui/x-data-grid`).
+ - Reactive notifications and toasts (`react-hot-toast`).
 - **Strict Cryptographic & Security Rules**: Granular security rules configured in `firestore.rules`, `firestore.rules.hub`, and `firestore.rules.private` preventing unverified transactions.
-- **Form Validation & Type Safety**: Robust schema validation powered by `zod` and `react-hook-form`.
+- **Form Validation & TypeSafety**: Robust schema validation powered by `zod` and `react-hook-form`.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -104,25 +104,25 @@ npm run dev:bankb
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 the-brooks-bank/
 ├── src/
-│   ├── components/      # Transaction cards, navigation, modals, stat widgets
-│   ├── pages/           # Dashboard, Transfer, Accounts, Audit logs
-│   ├── services/        # Firebase Firestore queries and settlement logic
-│   └── utils/           # Currency formatters, cryptographic helpers
-├── server/              # Node.js settlement server scripts
-├── firestore.rules      # Production Firestore security rules
-├── firestore.rules.hub  # Interbank clearing house security rules
-├── SETUP.md             # End-to-end Firebase provision walkthrough
-├── FIRESTORE_RULES.md   # Security architecture documentation
-└── README.md            # Technical overview
+│ ├── components/ # Transaction cards, navigation, modals, stat widgets
+│ ├── pages/ # Dashboard, Transfer, Accounts, Audit logs
+│ ├── services/ # Firebase Firestore queries and settlement logic
+│ └── utils/ # Currency formatters, cryptographic helpers
+├── server/ # Node.js settlement server scripts
+├── firestore.rules # Production Firestore security rules
+├── firestore.rules.hub # Interbank clearing house security rules
+├── SETUP.md # End-to-end Firebase provision walkthrough
+├── FIRESTORE_RULES.md # Security architecture documentation
+└── README.md # Technical overview
 ```
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the [MIT License](LICENSE).
